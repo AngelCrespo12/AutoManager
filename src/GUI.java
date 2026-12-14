@@ -12,6 +12,9 @@ public class GUI {
     public GUI() {
 
         dealership = new Dealership();
+        dealership.loadCars();
+        dealership.loadCustomers();
+        dealership.loadRecentlyViewed();
 
         // Add sample vehicles if inventory is empty
         if (dealership.getInventorySize() == 0) {
@@ -29,7 +32,19 @@ public class GUI {
         frame = new JFrame("AutoDealer Management System");
 
         frame.setSize(900, 600);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
+        frame.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+
+                dealership.saveCars();
+                dealership.saveCustomers();
+                dealership.saveRecentlyViewed();
+
+                frame.dispose();
+            }
+        });
         frame.setLocationRelativeTo(null);
         frame.setLayout(new BorderLayout());
 
@@ -79,7 +94,14 @@ public class GUI {
         customersButton.addActionListener(e -> showCustomers());
         recentlyViewedButton.addActionListener(e -> showRecentlyViewed());
 
-        exitButton.addActionListener(e -> System.exit(0));
+        exitButton.addActionListener(e -> {
+
+            dealership.saveCars();
+            dealership.saveCustomers();
+            dealership.saveRecentlyViewed();
+
+            frame.dispose();
+        });
 
         frame.setVisible(true);
     }
