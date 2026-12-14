@@ -157,6 +157,88 @@ public class GUI {
         }
     }
 
+    private void editVehicle(JTable table) {
+
+        int selectedRow = table.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(
+                    frame,
+                    "Please select a vehicle first."
+            );
+            return;
+        }
+
+        Car car = dealership.getInventory().get(selectedRow);
+
+        try {
+            String make = JOptionPane.showInputDialog(
+                    frame, "Enter make:", car.getMake()
+            );
+
+            if (make == null || make.trim().isEmpty()) return;
+
+            String model = JOptionPane.showInputDialog(
+                    frame, "Enter model:", car.getModel()
+            );
+
+            if (model == null || model.trim().isEmpty()) return;
+
+            String yearInput = JOptionPane.showInputDialog(
+                    frame, "Enter year:", car.getYear()
+            );
+
+            if (yearInput == null) return;
+
+            String priceInput = JOptionPane.showInputDialog(
+                    frame, "Enter price:", car.getPrice()
+            );
+
+            if (priceInput == null) return;
+
+            String color = JOptionPane.showInputDialog(
+                    frame, "Enter color:", car.getColor()
+            );
+
+            if (color == null || color.trim().isEmpty()) return;
+
+            String mileageInput = JOptionPane.showInputDialog(
+                    frame, "Enter mileage:", car.getMileage()
+            );
+
+            if (mileageInput == null) return;
+
+            int year = Integer.parseInt(yearInput);
+            double price = Double.parseDouble(priceInput);
+            int mileage = Integer.parseInt(mileageInput);
+
+            if (year <= 0 || price < 0 || mileage < 0) {
+                JOptionPane.showMessageDialog(
+                        frame, "Please enter valid vehicle information."
+                );
+                return;
+            }
+
+            car.setMake(make);
+            car.setModel(model);
+            car.setYear(year);
+            car.setPrice(price);
+            car.setColor(color);
+            car.setMileage(mileage);
+
+            JOptionPane.showMessageDialog(
+                    frame, "Vehicle updated successfully!"
+            );
+
+            showInventory();
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(
+                    frame, "Please enter valid numbers."
+            );
+        }
+    }
+
 
     private void removeVehicle(JTable table) {
 
@@ -258,16 +340,19 @@ public class GUI {
         JButton addButton = new JButton("Add Vehicle");
         JButton removeButton = new JButton("Remove Vehicle");
         JButton viewButton = new JButton("View Selected Car");
+        JButton editButton = new JButton("Edit Vehicle");
 
         buttonPanel.add(addButton);
         buttonPanel.add(removeButton);
         buttonPanel.add(viewButton);
+        buttonPanel.add(editButton);
 
         contentPanel.add(buttonPanel, BorderLayout.SOUTH);
 
         addButton.addActionListener(e -> addVehicle());
         removeButton.addActionListener(e -> removeVehicle(inventoryTable));
         viewButton.addActionListener(e -> viewSelectedCar(inventoryTable));
+        editButton.addActionListener(e -> editVehicle(inventoryTable));
 
         contentPanel.revalidate();
         contentPanel.repaint();
@@ -297,9 +382,11 @@ public class GUI {
 
         JButton addButton = new JButton("Add Customer");
         JButton serveButton = new JButton("Serve Next Customer");
+        JButton editButton = new JButton("Edit Customer");
 
         buttonPanel.add(addButton);
         buttonPanel.add(serveButton);
+        buttonPanel.add(editButton);
 
         contentPanel.add(title, BorderLayout.NORTH);
         contentPanel.add(new JScrollPane(customerList), BorderLayout.CENTER);
@@ -311,6 +398,8 @@ public class GUI {
             dealership.serveNextCustomer();
             showCustomers();
         });
+
+        editButton.addActionListener(e -> editCustomer(customerList));
 
         contentPanel.revalidate();
         contentPanel.repaint();
@@ -337,6 +426,52 @@ public class GUI {
         Customer customer = new Customer(name, reason);
 
         dealership.addCustomer(customer);
+
+        showCustomers();
+    }
+
+    private void editCustomer(JList<String> customerList) {
+
+        int selectedIndex = customerList.getSelectedIndex();
+
+        if (selectedIndex == -1) {
+            JOptionPane.showMessageDialog(
+                    frame,
+                    "Please select a customer first."
+            );
+            return;
+        }
+
+        Customer customer = (Customer) dealership.getCustomerQueue()
+                .toArray()[selectedIndex];
+
+        String name = JOptionPane.showInputDialog(
+                frame,
+                "Enter customer name:",
+                customer.getName()
+        );
+
+        if (name == null || name.trim().isEmpty()) {
+            return;
+        }
+
+        String reason = JOptionPane.showInputDialog(
+                frame,
+                "Enter reason for visit:",
+                customer.getReasonForVisit()
+        );
+
+        if (reason == null || reason.trim().isEmpty()) {
+            return;
+        }
+
+        customer.setName(name);
+        customer.setReasonForVisit(reason);
+
+        JOptionPane.showMessageDialog(
+                frame,
+                "Customer updated successfully!"
+        );
 
         showCustomers();
     }
