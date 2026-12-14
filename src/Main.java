@@ -7,7 +7,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         Dealership dealership = new Dealership();
 
-        // Sample vehicles
+        // Add sample vehicles
         dealership.addCar(new Car(
                 "Toyota", "Camry", 2024,
                 25000, "Black", 15000
@@ -30,8 +30,16 @@ public class Main {
             System.out.println("5. Exit");
             System.out.print("Choose an option: ");
 
-            int choice = scanner.nextInt();
-            scanner.nextLine();
+            String input = scanner.nextLine();
+
+            int choice;
+
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
+                continue;
+            }
 
             switch (choice) {
 
@@ -46,21 +54,45 @@ public class Main {
                     System.out.print("Model: ");
                     String model = scanner.nextLine();
 
-                    System.out.print("Year: ");
-                    int year = scanner.nextInt();
+                    int year;
+                    try {
+                        System.out.print("Year: ");
+                        year = Integer.parseInt(scanner.nextLine());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid year. Vehicle not added.");
+                        break;
+                    }
 
-                    System.out.print("Price: ");
-                    double price = scanner.nextDouble();
+                    double price;
+                    try {
+                        System.out.print("Price: ");
+                        price = Double.parseDouble(scanner.nextLine());
 
-                    scanner.nextLine();
+                        if (price < 0) {
+                            System.out.println("Price cannot be negative.");
+                            break;
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid price. Vehicle not added.");
+                        break;
+                    }
 
                     System.out.print("Color: ");
                     String color = scanner.nextLine();
 
-                    System.out.print("Mileage: ");
-                    int mileage = scanner.nextInt();
+                    int mileage;
+                    try {
+                        System.out.print("Mileage: ");
+                        mileage = Integer.parseInt(scanner.nextLine());
 
-                    scanner.nextLine();
+                        if (mileage < 0) {
+                            System.out.println("Mileage cannot be negative.");
+                            break;
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid mileage. Vehicle not added.");
+                        break;
+                    }
 
                     Car newCar = new Car(
                             make, model, year,
@@ -71,18 +103,20 @@ public class Main {
                     break;
 
                 case 3:
-                    scanner.nextLine();
-
                     System.out.print("Make: ");
                     String removeMake = scanner.nextLine();
 
                     System.out.print("Model: ");
                     String removeModel = scanner.nextLine();
 
-                    System.out.print("Year: ");
-                    int removeYear = scanner.nextInt();
-
-                    scanner.nextLine();
+                    int removeYear;
+                    try {
+                        System.out.print("Year: ");
+                        removeYear = Integer.parseInt(scanner.nextLine());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid year.");
+                        break;
+                    }
 
                     dealership.removeCar(
                             removeMake, removeModel, removeYear
@@ -90,8 +124,6 @@ public class Main {
                     break;
 
                 case 4:
-                    scanner.nextLine();
-
                     System.out.print("Enter make or model: ");
                     String search = scanner.nextLine();
 
