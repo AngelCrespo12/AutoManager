@@ -7,7 +7,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         Dealership dealership = new Dealership();
 
-        // Add sample vehicles
+        // Sample vehicles
         dealership.addCar(new Car(
                 "Toyota", "Camry", 2024,
                 25000, "Black", 15000
@@ -27,7 +27,13 @@ public class Main {
             System.out.println("2. Add Vehicle");
             System.out.println("3. Remove Vehicle");
             System.out.println("4. Search Vehicles");
-            System.out.println("5. Exit");
+            System.out.println("5. Add Customer");
+            System.out.println("6. View Customer Waiting List");
+            System.out.println("7. Serve Next Customer");
+            System.out.println("8. View a Specific Vehicle");
+            System.out.println("9. View Recently Viewed Cars");
+            System.out.println("10. Remove Most Recently Viewed Car");
+            System.out.println("11. Exit");
             System.out.print("Choose an option: ");
 
             String input = scanner.nextLine();
@@ -131,6 +137,57 @@ public class Main {
                     break;
 
                 case 5:
+                    System.out.print("Customer name: ");
+                    String customerName = scanner.nextLine();
+
+                    System.out.print("Reason for visit: ");
+                    String reason = scanner.nextLine();
+
+                    Customer newCustomer = new Customer(
+                            customerName, reason
+                    );
+
+                    dealership.addCustomer(newCustomer);
+                    break;
+
+                case 6:
+                    dealership.displayCustomerQueue();
+                    break;
+
+                case 7:
+                    dealership.serveNextCustomer();
+                    break;
+
+                case 8:
+                    System.out.print("Enter make: ");
+                    String viewedMake = scanner.nextLine();
+
+                    System.out.print("Enter model: ");
+                    String viewedModel = scanner.nextLine();
+
+                    int viewedYear;
+                    try {
+                        System.out.print("Enter year: ");
+                        viewedYear = Integer.parseInt(scanner.nextLine());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid year.");
+                        break;
+                    }
+
+                    dealership.viewCar(
+                            viewedMake, viewedModel, viewedYear
+                    );
+                    break;
+
+                case 9:
+                    dealership.displayRecentlyViewed();
+                    break;
+
+                case 10:
+                    dealership.removeLastViewed();
+                    break;
+
+                case 11:
                     running = false;
                     System.out.println("Thank you for visiting AutoDealer!");
                     break;
