@@ -78,6 +78,14 @@ public class Dealership {
         return inventory.size();
     }
 
+    public Queue<Customer> getCustomerQueue() {
+        return customerQueue;
+    }
+
+    public Stack<Car> getRecentlyViewedCars() {
+        return recentlyViewedCars;
+    }
+
     // Add a customer to the waiting list
     public void addCustomer(Customer customer) {
         customerQueue.add(customer);
@@ -114,8 +122,8 @@ public class Dealership {
 
     // Add a car to the recently viewed history
     public void viewCar(Car car) {
+        recentlyViewedCars.remove(car);
         recentlyViewedCars.push(car);
-        System.out.println("Added to recently viewed vehicles.");
     }
 
     // Display recently viewed vehicles
@@ -167,5 +175,8 @@ public class Dealership {
         System.out.println("Vehicle not found.");
     }
 
+    public ArrayList<Car> getInventory() {
+        return inventory;
+    }
 
 }
