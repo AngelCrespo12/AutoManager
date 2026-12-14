@@ -1,2 +1,2 @@
 # AutoManager
-Car Dealership and Marketplace Management System
+Car Dealership Management System
