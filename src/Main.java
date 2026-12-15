@@ -137,14 +137,39 @@ public class Main {
                     break;
 
                 case 5:
-                    System.out.print("Customer name: ");
-                    String customerName = scanner.nextLine();
+                    System.out.print("First name: ");
+                    String firstName = scanner.nextLine();
+
+                    System.out.print("Last name: ");
+                    String lastName = scanner.nextLine();
+
+                    System.out.print("Phone number: ");
+                    String phone = scanner.nextLine();
+
+                    System.out.print("Email address: ");
+                    String email = scanner.nextLine();
+
+                    System.out.print("Street address: ");
+                    String street = scanner.nextLine();
+
+                    System.out.print("City: ");
+                    String city = scanner.nextLine();
+
+                    System.out.print("State: ");
+                    String state = scanner.nextLine();
+
+                    System.out.print("ZIP code: ");
+                    String zip = scanner.nextLine();
 
                     System.out.print("Reason for visit: ");
                     String reason = scanner.nextLine();
 
+                    System.out.print("Vehicle interested in: ");
+                    String vehicle = scanner.nextLine();
+
                     Customer newCustomer = new Customer(
-                            customerName, reason
+                            firstName, lastName, phone, email,
+                            street, city, state, zip, reason, vehicle
                     );
 
                     dealership.addCustomer(newCustomer);

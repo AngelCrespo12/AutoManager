@@ -13,11 +13,13 @@ public class Dealership {
     private ArrayList<Car> inventory;
     private Queue<Customer> customerQueue;
     private Stack<Car> recentlyViewedCars;
+    private ArrayList<Purchase> purchaseHistory;
 
     public Dealership() {
         inventory = new ArrayList<>();
         customerQueue = new LinkedList<>();
         recentlyViewedCars = new Stack<>();
+        purchaseHistory = new ArrayList<>();
     }
 
     public void addCar(Car car) {
@@ -262,8 +264,16 @@ public class Dealership {
             for (Customer customer : customerQueue) {
 
                 writer.write(
-                        customer.getName() + "|" +
-                                customer.getReasonForVisit()
+                        customer.getFirstName() + "|" +
+                                customer.getLastName() + "|" +
+                                customer.getPhoneNumber() + "|" +
+                                customer.getEmail() + "|" +
+                                customer.getStreetAddress() + "|" +
+                                customer.getCity() + "|" +
+                                customer.getState() + "|" +
+                                customer.getZipCode() + "|" +
+                                customer.getReasonForVisit() + "|" +
+                                customer.getVehicleInterestedIn()
                 );
 
                 writer.newLine();
@@ -278,6 +288,8 @@ public class Dealership {
         }
     }
 
+
+
     public void loadCustomers() {
 
         try {
@@ -291,13 +303,21 @@ public class Dealership {
 
             while ((line = reader.readLine()) != null) {
 
-                String[] data = line.split("\\|", 2);
+                String[] data = line.split("\\|", -1);
 
-                if (data.length == 2) {
+                if (data.length == 10) {
 
                     Customer customer = new Customer(
                             data[0],
-                            data[1]
+                            data[1],
+                            data[2],
+                            data[3],
+                            data[4],
+                            data[5],
+                            data[6],
+                            data[7],
+                            data[8],
+                            data[9]
                     );
 
                     customerQueue.add(customer);
@@ -312,6 +332,7 @@ public class Dealership {
             System.out.println("No saved customer queue found.");
         }
     }
+
 
     public void saveRecentlyViewed() {
 
@@ -384,6 +405,106 @@ public class Dealership {
 
         } catch (IOException e) {
             System.out.println("No saved recently viewed cars found.");
+        }
+    }
+
+    public void recordPurchase(Purchase purchase) {
+        purchaseHistory.add(purchase);
+    }
+
+    public boolean purchaseVehicle(Car car, Customer customer) {
+
+        if (!car.isAvailable()) {
+            return false;
+        }
+
+        Purchase purchase = new Purchase(
+                customer.getName(),
+                car.getMake(),
+                car.getModel(),
+                car.getYear(),
+                car.getPrice(),
+                java.time.LocalDate.now().toString()
+        );
+
+        car.setAvailable(false);
+
+        purchaseHistory.add(purchase);
+        inventory.remove(car);
+
+        return true;
+    }
+
+    public ArrayList<Purchase> getPurchaseHistory() {
+        return purchaseHistory;
+    }
+
+    public void savePurchaseHistory() {
+
+        try {
+            BufferedWriter writer = new BufferedWriter(
+                    new FileWriter("purchaseHistory.txt")
+            );
+
+            for (Purchase purchase : purchaseHistory) {
+
+                writer.write(
+                        purchase.getCustomerName() + "|" +
+                                purchase.getCarMake() + "|" +
+                                purchase.getCarModel() + "|" +
+                                purchase.getCarYear() + "|" +
+                                purchase.getPurchasePrice() + "|" +
+                                purchase.getPurchaseDate()
+                );
+
+                writer.newLine();
+            }
+
+            writer.close();
+
+            System.out.println("Purchase history saved!");
+
+        } catch (IOException e) {
+            System.out.println("Error saving purchase history.");
+        }
+    }
+
+    public void loadPurchaseHistory() {
+
+        try {
+            BufferedReader reader = new BufferedReader(
+                    new FileReader("purchaseHistory.txt")
+            );
+
+            purchaseHistory.clear();
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] data = line.split("\\|");
+
+                if (data.length == 6) {
+
+                    Purchase purchase = new Purchase(
+                            data[0],
+                            data[1],
+                            data[2],
+                            Integer.parseInt(data[3]),
+                            Double.parseDouble(data[4]),
+                            data[5]
+                    );
+
+                    purchaseHistory.add(purchase);
+                }
+            }
+
+            reader.close();
+
+            System.out.println("Purchase history loaded!");
+
+        } catch (IOException e) {
+            System.out.println("No purchase history found yet.");
         }
     }
 
